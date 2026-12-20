@@ -1,33 +1,4 @@
-export interface TermSection {
-  id: string;
-  number: number;
-  title: string;
-  paragraphs: string[];
-}
-
-export const COMPANY_INFO = {
-  brandName: "Sinamandla Express Tours",
-  locationBadge: "SINAMANDLA EXPRESS TOURS · KWAGGAFONTEIN, MPUMALANGA",
-  intro:
-    "Please read these terms and conditions carefully prior to making a reservation or traveling with Sinamandla Express Tours.",
-  heroImage:
-    "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&q=80",
-  heroAlt: "Elephants gathered beside a waterhole in a Southern African reserve",
-  footerSummary:
-    "310 Kwaggafontein, Mpumalanga, 0458 South Africa · Bookings & WhatsApp: +27 76 899 3002 · Marketing & WhatsApp: +27 78 756 2081 · Email: info@sinamandla.co.za",
-  copyrightLine:
-    "© 2026 Sinamandla Express Tours · Bookings: +27 76 899 3002 · Marketing: +27 78 756 2081 · HR: +27 76 606 5719 / +27 73 953 4437 · Tel: +27 13 976 4255 - Website created by OS LAB (Pty) Ltd",
-};
-
-export const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Journeys", href: "#journeys" },
-  { label: "Reservations", href: "#reservations" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Booking Terms", href: "#terms", active: true },
-];
-
-export const TERMS_SECTIONS: TermSection[] = [
+const TERMS_SECTIONS = [
   {
     id: "scheduling",
     number: 1,
@@ -80,3 +51,24 @@ export const TERMS_SECTIONS: TermSection[] = [
     ],
   },
 ];
+
+// Render clauses into the page
+const container = document.getElementById("terms-container");
+
+TERMS_SECTIONS.forEach((section) => {
+  const article = document.createElement("article");
+  article.className = "clause";
+  article.id = section.id;
+
+  const heading = document.createElement("h2");
+  heading.textContent = `${section.number}. ${section.title}`;
+  article.appendChild(heading);
+
+  section.paragraphs.forEach((text) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    article.appendChild(p);
+  });
+
+  container.appendChild(article);
+});

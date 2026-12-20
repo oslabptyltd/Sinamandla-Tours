@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f7f3ea;
+  color: #1e1c18;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Hero & Navbar */
+.hero-wrapper {
+  position: relative;
+  background-color: #14120f;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.75)
+  );
+}
+
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.brand {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.brand span {
+  color: #e0a95d;
+  font-weight: 500;
+}
+
+.nav-pill {
+  display: none;
+  gap: 0.25rem;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
+@media (min-width: 768px) {
+  .nav-pill {
+    display: flex;
+  }
+}
+
+.nav-pill a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: color 0.2s;
+}
+
+.nav-pill a:hover {
+  color: #ffffff;
+}
+
+.nav-pill a.active {
+  background-color: #ffffff;
+  color: #14120f;
+}
+
+.btn-book {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.45);
+  transition: all 0.2s;
+}
+
+.btn-book:hover {
+  border-color: #e0a95d;
+  color: #e0a95d;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1024px;
+  padding-top: 3.5rem;
+  padding-bottom: 5rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background-color: #e0a95d;
+}
+
+.eyebrow-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #e0a95d;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  margin-top: 1rem;
+  max-width: 36rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 896px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+.intro-block {
+  border-bottom: 1px solid #e5dec9;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.location-badge {
+  display: inline-block;
+  background-color: #efe7d4;
+  color: #8c6226;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+.intro-text {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #5c564c;
+}
+
+.clauses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.clause h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e1c18;
+  margin-bottom: 0.75rem;
+}
+
+.clause p {
+  font-size: 0.9rem;
+  color: #4a453d;
+  margin-bottom: 0.85rem;
+}
+
+/* Footer */
+.footer {
+  background-color: #171613;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.footer-brand p {
+  margin-top: 0.75rem;
+  max-width: 28rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-col h3 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #e0a95d;
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-col a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.78rem;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 0;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+}
