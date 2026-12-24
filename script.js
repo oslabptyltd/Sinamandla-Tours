@@ -1,3 +1,4 @@
+// --- 1. TERMS & CONDITIONS DATA (Sinamandla Express Tours) ---
 const TERMS_SECTIONS = [
   {
     id: "scheduling",
@@ -52,23 +53,204 @@ const TERMS_SECTIONS = [
   },
 ];
 
-// Render clauses into the page
-const container = document.getElementById("terms-container");
+// Render Terms & Conditions only if on T's&C's.html
+const termsContainer = document.getElementById("terms-container");
+if (termsContainer) {
+  TERMS_SECTIONS.forEach((section) => {
+    const article = document.createElement("article");
+    article.className = "clause";
+    article.id = section.id;
 
-TERMS_SECTIONS.forEach((section) => {
-  const article = document.createElement("article");
-  article.className = "clause";
-  article.id = section.id;
+    const heading = document.createElement("h2");
+    heading.textContent = `${section.number}. ${section.title}`;
+    article.appendChild(heading);
 
-  const heading = document.createElement("h2");
-  heading.textContent = `${section.number}. ${section.title}`;
-  article.appendChild(heading);
+    section.paragraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      article.appendChild(p);
+    });
 
-  section.paragraphs.forEach((text) => {
-    const p = document.createElement("p");
-    p.textContent = text;
-    article.appendChild(p);
+    termsContainer.appendChild(article);
   });
+}
 
-  container.appendChild(article);
+// --- 2. JOURNEYS / TOUR PACKAGES DATA ---
+const IMG_ELEPHANTS =
+  "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80";
+const IMG_SUNSET =
+  "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80";
+const IMG_SAVANNAH =
+  "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=800&q=80";
+
+const SA_ESCAPES = [
+  {
+    badge: "South Africa",
+    title: "Cape Town & Winelands Tours",
+    desc: "Scenic coastal drives, Table Mountain views, and curated wine estate tastings.",
+    meta: "3–5 Days",
+    image: IMG_ELEPHANTS,
+  },
+  {
+    badge: "South Africa",
+    title: "Durban City Tours",
+    desc: "Golden beaches, warm Indian Ocean culture, and vibrant coastal cuisine.",
+    meta: "2–4 Days",
+    image: IMG_SUNSET,
+  },
+  {
+    badge: "South Africa",
+    title: "Kruger National Park & Panorama Route",
+    desc: "Guided Big Five game drives paired with Blyde River Canyon viewpoints.",
+    meta: "3–5 Days",
+    image: IMG_SAVANNAH,
+  },
+  {
+    badge: "South Africa",
+    title: "Sun City Resort Tours",
+    desc: "World-class entertainment, Valley of Waves, and luxury Pilanesberg escapes.",
+    meta: "2–3 Days",
+    image: IMG_SUNSET,
+  },
+  {
+    badge: "South Africa",
+    title: "Garden Route & Tsitsikamma",
+    desc: "Forest canopies, coastal towns, and adventure activities along the southern coast.",
+    meta: "4–6 Days",
+    image: IMG_ELEPHANTS,
+  },
+  {
+    badge: "South Africa",
+    title: "Port Elizabeth / Gqeberha Tours",
+    desc: "Coastal heritage, marine safaris, and Addo Elephant National Park.",
+    meta: "3–4 Days",
+    image: IMG_SAVANNAH,
+  },
+  {
+    badge: "South Africa",
+    title: "Kimberley Big Hole & Heritage",
+    desc: "Historic diamond mining landmarks and Northern Cape hospitality.",
+    meta: "2–3 Days",
+    image: IMG_SUNSET,
+  },
+  {
+    badge: "South Africa",
+    title: "Limpopo Wildlife & Tours",
+    desc: "Tranquil bushveld retreats and conservation encounters across Limpopo.",
+    meta: "2–4 Days",
+    image: IMG_SAVANNAH,
+  },
+  {
+    badge: "South Africa",
+    title: "East London & Wild Coast",
+    desc: "Unspoiled coastlines, dramatic cliffs, and relaxing seaside stays.",
+    meta: "3–5 Days",
+    image: IMG_ELEPHANTS,
+  },
+];
+
+const GLOBAL_DESTINATIONS = [
+  {
+    badge: "Regional",
+    title: "Lesotho Mountain & Snow Tours",
+    desc: "High-altitude passes, cultural villages, and scenic Maluti mountain views.",
+    meta: "3–4 Days",
+    image: IMG_SAVANNAH,
+  },
+  {
+    badge: "Regional",
+    title: "Mozambique Beach & Island Tours",
+    desc: "Turquoise waters, Maputo nightlife, and fresh seafood along the coast.",
+    meta: "4–6 Days",
+    image: IMG_SUNSET,
+  },
+  {
+    badge: "Regional",
+    title: "Victoria Falls (Zimbabwe) Tours",
+    desc: "The Smoke That Thunders, Zambezi river cruises, and thrilling excursions.",
+    meta: "3–5 Days",
+    image: IMG_ELEPHANTS,
+  },
+  {
+    badge: "Regional",
+    title: "Botswana (Gaborone / Chobe) Tours",
+    desc: "Cultural city stops and iconic riverfront elephant safaris.",
+    meta: "3–5 Days",
+    image: IMG_SAVANNAH,
+  },
+  {
+    badge: "Regional",
+    title: "Namibia Desert & Coast Tours",
+    desc: "Towering red dunes, Swakopmund charm, and unforgettable sunsets.",
+    meta: "5–7 Days",
+    image: IMG_ELEPHANTS,
+  },
+  {
+    badge: "International",
+    title: "Zanzibar Beach Holiday",
+    desc: "White-sand beaches, Stone Town history, and spice island excursions.",
+    meta: "5–7 Days",
+    image: IMG_SUNSET,
+  },
+  {
+    badge: "International",
+    title: "Dubai, UAE Tours",
+    desc: "Desert safaris, iconic skyscrapers, luxury shopping, and dhow cruises.",
+    meta: "5–7 Days",
+    image: IMG_ELEPHANTS,
+  },
+  {
+    badge: "International",
+    title: "Israel / Jerusalem Tours",
+    desc: "Guided heritage journeys through historic and sacred landmarks.",
+    meta: "7–10 Days",
+    image: IMG_SUNSET,
+  },
+  {
+    badge: "International",
+    title: "Thailand Island Tours",
+    desc: "Tropical islands, street markets, temples, and vibrant nightlife.",
+    meta: "7–10 Days",
+    image: IMG_SAVANNAH,
+  },
+];
+
+function renderTourCards(containerId, tours) {
+  const track = document.getElementById(containerId);
+  if (!track) return;
+
+  tours.forEach((tour) => {
+    const card = document.createElement("article");
+    card.className = "tour-card";
+
+    card.innerHTML = `
+      <img src="${tour.image}" alt="${tour.title}" class="tour-card-img" loading="lazy" />
+      <div class="tour-card-body">
+        <span class="tour-badge">${tour.badge}</span>
+        <h3>${tour.title}</h3>
+        <p>${tour.desc}</p>
+        <div class="tour-card-footer">
+          <span class="tour-meta">${tour.meta}</span>
+          <a href="#reservations" class="tour-link">Enquire →</a>
+        </div>
+      </div>
+    `;
+
+    track.appendChild(card);
+  });
+}
+
+renderTourCards("sa-track", SA_ESCAPES);
+renderTourCards("global-track", GLOBAL_DESTINATIONS);
+
+// Carousel Arrow Buttons
+document.querySelectorAll(".carousel-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const trackId = btn.dataset.target;
+    const direction = Number(btn.dataset.dir);
+    const track = document.getElementById(trackId);
+    if (track) {
+      track.scrollBy({ left: direction * 300, behavior: "smooth" });
+    }
+  });
 });

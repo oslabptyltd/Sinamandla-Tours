@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journeys | Sinamandla Express Tours</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hero + Top Bar -->
+  <div class="hero-wrapper">
+    <img
+      src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&q=80"
+      alt="Elephants at sunset in a Southern African reserve"
+      class="hero-bg"
+    />
+    <div class="hero-overlay"></div>
+
+    <header class="navbar container">
+      <a href="#home" class="brand">
+        Sinamandla <span>Express Tours</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="nav-pill" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="Journeys.html" class="active" aria-current="page">Journeys</a>
+        <a href="#reservations">Reservations</a>
+        <a href="#faq">FAQ</a>
+        <a href="T's&C's.html">Booking Terms</a>
+      </nav>
+
+      <a href="#reservations" class="btn-book">Book Now ↗</a>
+    </header>
+
+    <section class="hero-content container">
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Sinamandla Express Tours</span>
+      </div>
+      <h1>Our tour packages.</h1>
+      <p class="hero-subtitle">
+        Explore our curated domestic and international tour packages—from iconic
+        South African safaris and city escapes to regional and global
+        adventures.
+      </p>
+      
+    </section>
+  </div>
+
+  <!-- Main Journeys Body -->
+  <main class="journeys-main container">
+    <!-- Section 1: South African Escapes -->
+    <section class="carousel-section" id="sa-escapes">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Local Escapes</span>
+          <h2>South African escapes.</h2>
+          <p class="section-desc">
+            Scroll sideways to explore our curated domestic tours across South Africa.
+          </p>
+        </div>
+        <div class="carousel-controls">
+          <button
+            type="button"
+            class="carousel-btn"
+            data-target="sa-track"
+            data-dir="-1"
+            aria-label="Scroll South African escapes left"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="carousel-btn"
+            data-target="sa-track"
+            data-dir="1"
+            aria-label="Scroll South African escapes right"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards injected by script.js -->
+      <div id="sa-track" class="carousel-track" tabindex="0"></div>
+    </section>
+
+    <!-- Section 2: Regional & Global Destinations -->
+    <section class="carousel-section" id="global-destinations">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Cross-Border &amp; International</span>
+          <h2>Regional &amp; global destinations.</h2>
+          <p class="section-desc">
+            Scroll sideways to browse our regional African getaways and international tours.
+          </p>
+        </div>
+        <div class="carousel-controls">
+          <button
+            type="button"
+            class="carousel-btn"
+            data-target="global-track"
+            data-dir="-1"
+            aria-label="Scroll Regional and global destinations left"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="carousel-btn"
+            data-target="global-track"
+            data-dir="1"
+            aria-label="Scroll Regional and global destinations right"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards injected by script.js -->
+      <div id="global-track" class="carousel-track" tabindex="0"></div>
+    </section>
+  </main>
+
+  <!-- Bottom CTA Banner -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Ready to reserve your tour?</h2>
+        <p>
+          Speak with our team to confirm dates, group discounts, and custom itineraries.
+        </p>
+      </div>
+      <a href="#reservations" class="btn-gold">Start reservation ↗</a>
+    </div>
+  </section>
+
+  <!-- Dark Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Sinamandla <span>Express Tours</span></div>
+        <p>
+          310 Kwaggafontein, Mpumalanga, 0458 South Africa · Bookings &amp;
+          WhatsApp: +27 76 899 3002 · Marketing &amp; WhatsApp: +27 78 756 2081
+          · Email: info@sinamandla.co.za
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="Journeys.html">Journeys</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>The Details</h3>
+        <ul>
+          <li><a href="T's&C's.html">Booking Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        © 2026 Sinamandla Express Tours · Bookings: +27 76 899 3002 ·
+        Marketing: +27 78 756 2081 · HR: +27 76 606 5719 / +27 73 953 4437 ·
+        Tel: +27 13 976 4255
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
