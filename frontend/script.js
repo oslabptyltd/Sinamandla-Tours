@@ -231,7 +231,7 @@ function renderTourCards(containerId, tours) {
         <p>${tour.desc}</p>
         <div class="tour-card-footer">
           <span class="tour-meta">${tour.meta}</span>
-          <a href="#reservations" class="tour-link">Enquire →</a>
+          <a href="reservations.html" class="tour-link">Enquire →</a>
         </div>
       </div>
     `;
@@ -254,3 +254,15 @@ document.querySelectorAll(".carousel-btn").forEach((btn) => {
     }
   });
 });
+
+const backBtn = document.getElementById("back-btn");
+
+if (backBtn) {
+  backBtn.addEventListener("click", () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = "home.html";
+    }
+  });
+}

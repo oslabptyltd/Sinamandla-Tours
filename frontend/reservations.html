@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reservations.css">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <div id="container">
+        <header id="header">
+            <div class="name">
+                Sinamandla
+                <span>Express Tours</span>
+            </div>
+        
+            <input type="checkbox" id="menu-toggle" aria-label="Menu">
+            <label for="menu-toggle" id="menu-btn">☰</label>
+        
+            <nav id="navigation">
+                <a href="home.html">Home</a>
+                <a href="Journeys.html">Journeys</a>
+                <a href="reservations.html" class="active" aria-current="page">Reservations</a>
+                <a href="faq.html">FAQ</a>
+                <a href="T's&C's.html">Booking Terms</a>
+                <a href="reservations.html" class="mobile-only">Book Now ↗</a>
+            </nav>
+        
+            <div id="contact-btn">
+                <a href="reservations.html">Book Now ↗</a>
+            </div>
+
+        </header>
+        <section id="reservations-section">
+            <div>
+                <p id="reservations-caption">RESERVATIONS-MADLENKOSI EXPRESS TOURS</p>
+                <p id="reservations-heading">Reserve your trip or custom trip</p>
+                <p id="reservations-paragraph">Head Office: 910 Kwaggafontein, Mpumalanga Province, 0458, South Africa (Business profile address: 316 Kwaggafontein, Mpumalanga, 0458). Open Mon–Sat & Public Holidays 08:30–20:30 (closed Sundays). Bookings & WhatsApp: +27 76 885 3002 · Marketing & WhatsApp: +27 78 196 2081 · HR: +27 76 606 9719 / +27 61 250 1427 · Alt Tel: +27 82 376 4238.</p>
+            </div>
+            <div>
+                <form class="booking-form" id="reservations-form">
+                    <div class="field">
+                      <label for="names">Name</label>
+                      <input id="names" name="name" type="text" placeholder="Your name" autocomplete="given-name" required>
+                    </div>
+                    <div class="field">
+                      <label for="surnames">Surname</label>
+                      <input id="surnames" name="surname" type="text" placeholder="Your surname" autocomplete="family-name" required>
+                    </div>
+                    <div class="field">
+                      <label for="phone">Phone number</label>
+                      <input id="phone" name="phone" type="tel" placeholder="e.g. +27 76 885 3002" autocomplete="tel" required>
+                    </div>
+                    <div class="field">
+                      <label for="email">Email address</label>
+                      <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+                    </div>
+                    <div class="field full">
+                      <label for="package">Package code or destination / service</label>
+                      <input id="package" name="package" type="text" placeholder="e.g. SA8976KNP Kruger / Panorama, MA60988RST Mauritius, Shuttle, Coach Hire" required>
+                    </div>
+                    <div class="field">
+                      <label for="dates">Travel date</label>
+                      <input id="date" type="date" name="date" placeholder="e.g. December 2026" required>
+                    </div>
+                    <div class="field">
+                      <label for="travelers">Number of travelers</label>
+                      <input id="travelers" name="travelers" type="number" min="1" placeholder="e.g. 2 (10+ for group discount)" required>
+                    </div>
+                    <div class="field full">
+                      <label for="budget">Budget range (R)</label>
+                      <input id="budget" name="budget" type="number" placeholder="e.g. ZAR per person sharing; Pretoria Bossman / O.R. Tambo" required>
+                    </div>
+                    <div class="field full">
+                      <label for="notes">Comment / special notes</label>
+                      <textarea id="notes" name="notes" placeholder="Any general trip notes or questions"></textarea>
+                    </div>
+                    <button class="full" type="submit">Send Reservation request &rarr;</button>
+                </form>
+            </div>
+        </section>
+
+        <footer id="footer">
+            <section id="footer-section">
+                <div>
+                    <p class="name">Sinamandla <span> Express Tours </span></p>
+                    <p id="address">910 Kwaggafontein, Mpumalanga, 0458, South Africa · Mon–Sat & Public Holidays 08:30–20:30 (Closed Sundays). Bookings/WhatsApp: +27 76 885 3002 · www.mandlenkosi.co.za</p>
+                </div>
+                <div>
+                    <p id="footer-explore">Explore</p>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="Journeys.html">Journeys</a></li>
+                        <li><a href="reservations.html">Reservations</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p id="footer-the-details">THE DETAILS</p>
+                    <ul>
+                        <li><a href="T's&C's.html">Booking Terms</a></li>
+                    </ul>
+                </div>
+            </section>
+            <section id="copyright">
+                <p>&copy; 2026 Mandlenkosi Express Tours. Bookings: +27 78 885 3002. Marketing: +@& 78 196 2081. HR: +27 76 606 9719 / +27 61 250 14279</p>
+            </section>
+        </footer>
+
+    </div>
+    <script src="reservations.js"></script>
+    <button id="back-btn" type="button" aria-label="Go back">
+        ← Back
+    </button>
+    <script src="script.js"></script>
+</body>
+</html>
