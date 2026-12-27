@@ -72,7 +72,9 @@ body {
 }
 
 #contact-btn a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     color: white;
     text-decoration: none;
     font-size: 15px;
@@ -90,7 +92,7 @@ body {
 #main-content {
     min-height: 100dvh;
     width: 100%;
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.1)),
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.2)),
         url("images/pexels-frans-van-heerden-201846-624063.jpg");
     background-size: cover;
     background-position: center;
@@ -123,9 +125,9 @@ body {
 }
 
 #home-btn-section {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, auto));
-    margin-top: 10%;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 2rem;
     gap: 14px;
 }
 
@@ -137,8 +139,13 @@ body {
 }
 
 #explore-packages-btn a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     color: black;
     text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 #make-reservations-btn {
@@ -151,6 +158,7 @@ body {
 #make-reservations-btn a {
     color: white;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 #about-section {
@@ -197,6 +205,9 @@ body {
 }
 
 #more-about-us a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     text-decoration: none;
     color: black;
 }
@@ -271,6 +282,9 @@ body {
 }
 
 #packages-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     color: black;
 }
 
@@ -323,6 +337,9 @@ body {
 }
 
 .package-reserve a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     text-decoration: none;
     color: #927b47;
 }
@@ -370,6 +387,9 @@ body {
 }
 
 #more-faq a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     text-decoration: none;
     color: black;
     border-bottom: 1px solid black;
@@ -526,41 +546,9 @@ body {
     }
 }
 
-/* Floating Back Button */
-#back-btn {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 999;
-    padding: 12px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 50px;
-    background-color: #222;
-    color: #f2c14e;
-    font-family: "DM Sans", sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-#back-btn:hover {
-    background-color: #f2c14e;
-    color: #222;
-    transform: translateY(-2px);
-}
-
-#back-btn:focus-visible {
-    outline: 2px solid #f2c14e;
-    outline-offset: 3px;
-}
-
 @media (max-width: 600px) {
-    #back-btn {
-        bottom: 16px;
-        right: 16px;
-        padding: 10px 16px;
-        font-size: 14px;
+    #home-btn-section {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
