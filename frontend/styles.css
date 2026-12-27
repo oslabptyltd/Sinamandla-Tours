@@ -23,7 +23,8 @@
 }
 
 #reservations-section a,
-#reservations-section a:visited {
+#footer a,
+#footer a:visited {
     color: #f2c14e;
     text-decoration: underline;
     text-underline-offset: 2px;
