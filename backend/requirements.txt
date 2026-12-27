@@ -1,4 +1,5 @@
 fastapi
 uvicorn[standard]
 pydantic
-pydantic[email] python-dotenv
+pydantic[email]
+ python-dotenv
