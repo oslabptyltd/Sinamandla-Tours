@@ -231,7 +231,7 @@ function renderTourCards(containerId, tours) {
         <p>${tour.desc}</p>
         <div class="tour-card-footer">
           <span class="tour-meta">${tour.meta}</span>
-          <a href="reservations.html" class="tour-link">Enquire →</a>
+          <a href="reservations.html" class="tour-link">Enquire <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     `;
@@ -262,7 +262,7 @@ if (backBtn) {
     if (window.history.length > 1) {
       window.history.back();
     } else {
-      window.location.href = "home.html";
+      window.location.href = "index.html";
     }
   });
 }
