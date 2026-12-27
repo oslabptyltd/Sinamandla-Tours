@@ -22,9 +22,7 @@
     z-index: 1000;
 }
 
-#reservations-section a,
-#footer a,
-#footer a:visited {
+#reservations-section a {
     color: #f2c14e;
     text-decoration: underline;
     text-underline-offset: 2px;
