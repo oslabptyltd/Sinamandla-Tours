@@ -1,13 +1,15 @@
+import json
 from typing import Optional
-
 from fastapi import FastAPI, HTTPException
 import os
-import smtplib
 from email.message import EmailMessage
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, EmailStr, Field
-from fastapi.middleware.cors import CORSMiddleware 
+from fastapi.middleware.cors import CORSMiddleware
+import urllib 
+import urllib.error
+import urllib.request
 
 load_dotenv()
 app = FastAPI()
@@ -32,17 +34,11 @@ class Enquiry(BaseModel):
     notes : Optional[str] = None
 
 @app.post("/enquiry")
-async def getName(enquiry:Enquiry):
-
-    msg = EmailMessage()
-    msg["Subject"] = f"New enquiry from {enquiry.name} {enquiry.surname}"
-    msg["From"] = os.getenv("EMAIL_ADDRESS")
-    msg["To"] = os.getenv("RECIEVER_EMAIL")
-    msg["Reply-To"] = enquiry.email
+def getName(enquiry: Enquiry):
 
     notes = (enquiry.notes or "").strip() or "No additional notes"
 
-    msg.set_content(
+    body = (
         f"Good day Mandlenkosi Express Tours,\n\n"
         f"I would like to enquire about the following:\n\n"
         f"Package: {enquiry.package}\n"
@@ -51,17 +47,34 @@ async def getName(enquiry:Enquiry):
         f"Budget range: R{enquiry.budget}\n"
         f"Phone number: {enquiry.phoneNumber}\n\n"
         f"Notes:\n{notes}\n\n"
-
-        "Kind Regards"
+        f"Kind Regards\n{enquiry.name} {enquiry.surname}"
     )
 
-    try:
-        with smtplib.SMTP("smtp.gmail.com", 587, local_hostname="localhost", timeout=30) as server:
-            server.starttls()
-            server.login(os.getenv("EMAIL_ADDRESS"), os.getenv("EMAIL_APP_PASSWORD"))
-            server.send_message(msg)
+    payload = {
+        "sender": {"name": "Sinamandla Tours", "email": os.getenv("EMAIL_ADDRESS")},
+        "to": [{"email": os.getenv("RECIEVER_EMAIL") or os.getenv("RECIEVER_EMAI")}],
+        "replyTo": {"email": str(enquiry.email)},
+        "subject": f"New enquiry from {enquiry.name} {enquiry.surname}",
+        "textContent": body,
+    }
 
-            return{"message": "enquiry successfully sent"}
-    except (smtplib.SMTPException, OSError) as e:
+    try:
+        request = urllib.request.Request(
+            "https://api.brevo.com/v3/smtp/email",
+            data=json.dumps(payload).encode(),
+            headers={
+                "api-key": os.getenv("BREVO_API_KEY"),
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=30):
+            return {"message": "enquiry successfully sent"}
+
+    except urllib.error.HTTPError as e:
+        print(f"Brevo error {e.code}: {e.read().decode()}")
+        raise HTTPException(status_code=500, detail="Could not send enquiry")
+    except OSError as e:
         print(f"Email error: {type(e).__name__}: {e}")
         raise HTTPException(status_code=500, detail="Could not send enquiry")
