@@ -30,11 +30,13 @@ if(enquiryForm){
                 body: JSON.stringify(payload)
             });
 
-            if(response.ok){
-                alert("Enquiry successfully send")
-                enquiryForm.reset();
-            } else {
-  alert("Error " + response.status + ": " + JSON.stringify(result.detail ?? result));
+            if (response.ok) {
+    alert("Enquiry successfully sent");
+    enquiryForm.reset();
+} else {
+    const errorText = await response.text();
+    console.log(response.status, errorText);
+    alert("Error " + response.status + ": " + errorText);
 }
 
         }catch(error){
