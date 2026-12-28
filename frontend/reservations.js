@@ -19,7 +19,6 @@ if(enquiryForm){
             budget: data.budget,
             notes: data.notes
         }
-        alert("hey");
         try{
 
             const response = await fetch('https://sinamandla-tours.onrender.com/enquiry', {
@@ -31,13 +30,13 @@ if(enquiryForm){
             });
 
             if (response.ok) {
-    alert("Enquiry successfully sent");
-    enquiryForm.reset();
-} else {
-    const errorText = await response.text();
-    console.log(response.status, errorText);
-    alert("Error " + response.status + ": " + errorText);
-}
+                alert("Enquiry successfully sent");
+                enquiryForm.reset();
+            } else {
+                const errorText = await response.text();
+                console.log(response.status, errorText);
+                alert("Error " + response.status + ": " + errorText);
+            }
 
         }catch(error){
             console.log(`Could not send reservation email: ${error}`)
