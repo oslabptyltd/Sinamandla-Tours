@@ -19,6 +19,7 @@ if(enquiryForm){
             budget: data.budget,
             notes: data.notes
         }
+        alert("hey");
         try{
 
             const response = await fetch('https://sinamandla-tours.onrender.com/enquiry', {
