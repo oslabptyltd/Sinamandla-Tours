@@ -33,10 +33,9 @@ if(enquiryForm){
             if(response.ok){
                 alert("Enquiry successfully send")
                 enquiryForm.reset();
-            }else{
-                const errorData = await response.json()
-                alert(`Error: ${errorData.message}`)
-            }
+            } else {
+  alert("Error " + response.status + ": " + JSON.stringify(result.detail ?? result));
+}
 
         }catch(error){
             console.log(`Could not send reservation email: ${error}`)
