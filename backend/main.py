@@ -14,7 +14,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://sinamandla-tours.oslabptyltd.workers.dev/", "http://127.0.0.1:5500"],
+    allow_origins=["https://sinamandla-tours.oslabptyltd.workers.dev", "http://127.0.0.1:5500"],
     allow_methods=["POST", "OPTIONS"],
     allow_headers=["Content-Type"],
     allow_credentials=True
